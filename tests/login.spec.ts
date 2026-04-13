@@ -116,11 +116,14 @@ test.describe('Login Page — Negative Cases', () => {
   });
 
   // TC010
-  test('TC010 | both fields empty → "Username is required" error (username checked first)', async () => {
+  test('TC010 | both fields empty → "Username is required" and "Password is required" errors', async () => {
     const { username, password } = invalidCredentials.bothEmpty;
     await loginPage.login(username, password);
 
     await loginPage.expectErrorVisible(errorMessages.usernameRequired);
+    await loginPage.expectErrorVisible(errorMessages.passwordRequired);
+    await loginPage.expectInputHasErrorClass(loginPage.usernameInput);
+    await loginPage.expectInputHasErrorClass(loginPage.passwordInput);
   });
 });
 
